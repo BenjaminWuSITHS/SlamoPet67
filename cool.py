@@ -1,4 +1,4 @@
-import random
+kies = True
 
 class pet:                                 
     def __init__(self, name, energy=100, happiness=5, thirst=0, hunger=0, time=0, hp=100): 
@@ -109,6 +109,10 @@ class pet:
         self.hp -= 10
         self.check()
 
+    def kill(self):
+        self.hp -=999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+        self.check()
+
 def getstats():
     print(pets.name)
     print("STATS")
@@ -200,6 +204,10 @@ def action():
         pets.ouch()
         pets.timepasses()
         return(f"You punt {pets.name} across the room, it is beaten up and crying")
+    elif action == "kill":
+        pets.kill()
+        pets.timepasses()
+        return(f"Why? You whip out a butchers knife and brutally stab {pets.name}. The blood is spilling across the floor. You twist the knife and {pets.name} winces in pain, intestines spilling out. He soon relaxes, the dark mist covering his eyes before he is brought to death himself")
     else:
         pets.timepasses()
 
@@ -213,9 +221,13 @@ while pets.hp > 0:
 
 
 deathstats = [pets.hunger, pets.thirst]
+
 if max(deathstats) == pets.thirst and max(deathstats) == pets.hunger:
     print(f"{pets.name}'s shriveled and bare skeleton was already dead, limp, before turning into a pile of dust with a grim skull of {pets.name} ontop. You hear sirens in the background. Evading the police would be easy, you thought as you quickly scramble towards your house. Hiding in the crawlspace, you hear the FBI barging in 'FBI OPEN UP!' You stay absolutely silent. Why did you not nourish your only goal in your life? Unfortunately for you, the FBI prys the floorboards up and you are shot instantly. Your gravestone lies directly across from {pets.name}'s grave. This is your end.")
 elif max(deathstats) == pets.thirst and max(deathstats) != pets.hunger:
     print(f"{pets.name}'s shriveled body gave its last breath before turning into a small raisin which is picked up by a vulture overhead.")
 elif max(deathstats) == pets.hunger and max(deathstats) != pets.thirst:
     print(f"{pets.name}'s bare skeleton crawled across the floor, begging for the food in your hand, but it suddenly went limp and was picked up by a vulture overhead.")
+
+while kies:
+    print("Caseoh, my dear, the kies are almost here Reload your gun and fire till its clear He lost his team he loved so much more than we could know The incident was covered by the feds, been 15 years and now we understand Joe Bart and Speed, Kreekcraft all died, and one more man we wished survived O Algo Algo Algo Algo Algo Algo Algo Algo")
