@@ -1,4 +1,7 @@
-kies = True
+
+import random
+
+
 
 class pet:                                 
     def __init__(self, name, energy=100, happiness=5, thirst=0, hunger=0, time=0, hp=100): 
@@ -12,30 +15,17 @@ class pet:
 
 
     def check(self):
-        if self.hunger < 0:
-            self.hunger = 0
-        if self.hunger > 20:
-            self.hunger = 20
-        if self.thirst < 0:
-            self.thirst = 0
-        if self.thirst > 20:
-            self.thirst = 20
-        if self.hp > 100:
-            self.hp = 100
-        if self.happiness > 20:
-            self.happiness = 20
-        if self.happiness < 0:
-            self.happiness = 0
-        if self.energy > 100:
-            self.energy = 100
-        if self.energy < -100:
-            self.energy = -100
+        self.hunger = max(0, min(20, self.hunger))
+        self.thirst = max(0, min(20, self.thirst))
+        self.happiness = max(0, min(20, self.happiness))
+        self.energy = max(-100, min(100, self.energy))
+        self.hp = max(0, min(100, self.hp))
 
     def timepasses(self):                        
-        self.hunger += 0.5
-        self.thirst += 0.5
-        self.energy -= 2
-        self.time += 1
+        self.hunger += random.randint(1,5)*.5
+        self.thirst += random.randint(1,5)*.5
+        self.energy -= random.randint(1,5)*.5
+        self.time += random.randint(1,5)*.5
         if self.time % 24 == 0 and self.time != 0:
             self.time = 0
         if self.thirst > 10 and self.hunger > 10:
@@ -229,5 +219,3 @@ elif max(deathstats) == pets.thirst and max(deathstats) != pets.hunger:
 elif max(deathstats) == pets.hunger and max(deathstats) != pets.thirst:
     print(f"{pets.name}'s bare skeleton crawled across the floor, begging for the food in your hand, but it suddenly went limp and was picked up by a vulture overhead.")
 
-while kies:
-    print("Caseoh, my dear, the kies are almost here Reload your gun and fire till its clear He lost his team he loved so much more than we could know The incident was covered by the feds, been 15 years and now we understand Joe Bart and Speed, Kreekcraft all died, and one more man we wished survived O Algo Algo Algo Algo Algo Algo Algo Algo")
