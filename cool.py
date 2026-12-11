@@ -100,7 +100,7 @@ class pet:
         self.check()
 
     def kill(self):
-        self.hp -=999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+        self.hp -=100
         self.check()
 
 def getstats():
@@ -198,6 +198,8 @@ def action():
         pets.kill()
         pets.timepasses()
         return(f"Why? You whip out a butchers knife and brutally stab {pets.name}. The blood is spilling across the floor. You twist the knife and {pets.name} winces in pain, intestines spilling out. He soon relaxes, the dark mist covering his eyes before he is brought to death himself")
+    elif action == "magic heal":
+        pets.hp += 90000000000000
     else:
         pets.timepasses()
 
