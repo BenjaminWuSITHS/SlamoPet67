@@ -1,5 +1,5 @@
 import random
-
+import time
 class char:
     def __init__(self, name, alive = True, maxtoxin = 25, toxin = 0):
         self.name = name
@@ -51,8 +51,19 @@ b1 = bot(f"bot {names[random.randint(0,3)]}")
 
 def beaker(maxb, danger):
     beakers = ['Water']*maxb
-    beakers[random.randint(0,maxb)] = "Sarin"
-    print(beakers)
+    beakers[random.randint(0,maxb-1)] = "Sarin"
+    return(beakers)
+
+def visual(maxb, danger):
+    print(beaker(maxb, danger))
+    print('Scrambling!')
+    time.sleep(2)
+    v = beaker(maxb, danger)
+    while v != ['?']*maxb:
+        v[random.randint(0,maxb-1)] = "?"
+        print(v)
+        time.sleep(0.01)
 
 
-beaker(4, 1)
+
+visual(4, 1)
