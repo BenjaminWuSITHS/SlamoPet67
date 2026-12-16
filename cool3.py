@@ -45,9 +45,7 @@ liquids = [
     'toxic': 25,
 },
 ]
-names = ['john', 'bart', 'ethan','ben']
-ch = char(input("name?"))
-b1 = bot(f"bot {names[random.randint(0,3)]}")
+
 
 def beaker(maxb, danger):
     beakers = ['Water']*maxb
@@ -55,15 +53,55 @@ def beaker(maxb, danger):
     return(beakers)
 
 def visual(maxb, danger):
-    print(beaker(maxb, danger))
     print('Scrambling!')
     time.sleep(2)
-    v = beaker(maxb, danger)
-    while v != ['?']*maxb:
-        v[random.randint(0,maxb-1)] = "?"
-        print(v)
-        time.sleep(0.01)
+    display = beaker(maxb,danger)
+    for i in range(25):
+        random.shuffle(display)
+        print(display)
+        time.sleep(0.02)
+    print(['?????','?????','?????','?????'])
+def roundgo():
+    b1 = bot(random.choice(["John", "Bart", "Ethan", "Ben"]))
+    print(f"{ch.name} vs {b1.name}")
+    b = beaker(startbeakers, danger)
+    visual(4, 1)
+    print('-------------------------------')
+    print('Choose a beaker, 1-4.')
+    chosen = int(input())
+    b.pop(int(chosen)-1)
+    print(f"{ch.name} drank beaker {chosen}")
+    print(f'Bot {b1.name} is choosing...')
+    time.sleep(1)
+    bchosen = random.randint(0, startbeakers-2)
+    b.pop(bchosen)
+    print(f"{b1.name} drank beaker {bchosen}")
+    time.sleep(1)
+    print('DRINK!')
+    time.sleep(0.3)
+    if chosen == 'Sarin':
+        print('You Died!')
+        ch.die()
+    elif bchosen == 'Sarin':
+        print(f'{b1.name} Died!')
+        b1 = bot(random.choice(["John", "Bart", "Ethan", "Ben"]))
+        b1.die()
+    return(b1.alive)
 
 
 
-visual(4, 1)
+ch = char(input("name?"))
+
+
+while ch.alive:
+    round = 0
+    startbeakers = 4
+    danger = 1
+    print(f'Welcome to round {round}!')
+    roundgo()
+    if roundgo():
+        roundgo()
+    round += 1
+    startbeakers +=1
+    danger +=1
+    
